@@ -4,6 +4,10 @@
 
 A curated collection of high-quality, actionable coding instructions for AI assistants. These instructions guide AI tools like Claude Code, Cursor, GitHub Copilot, and Windsurf to write better code following industry best practices.
 
+## About InstructionKit
+
+This template repository is designed for use with [InstructionKit](https://github.com/troylar/instructionkit), a CLI tool that helps you manage and install coding instructions for AI assistants. InstructionKit provides an interactive terminal interface to browse, select, and install instructions from repositories like this one.
+
 ## What's Inside
 
 This repository contains battle-tested instructions for:
@@ -27,39 +31,53 @@ This repository contains battle-tested instructions for:
 
 ### Prerequisites
 
-Install [InstructionKit](https://github.com/troylar/instructionkit):
+**1. Install InstructionKit**
+
+InstructionKit is a CLI tool for managing coding instructions across AI assistants. It requires Python 3.8+ and Git.
 
 ```bash
 pip install instructionkit
 ```
 
-### Install Instructions
+Learn more at [https://github.com/troylar/instructionkit](https://github.com/troylar/instructionkit)
 
-#### From GitHub (Recommended)
+**2. Install Instructions Using Interactive TUI (Recommended)**
+
+The easiest way to install instructions is using InstructionKit's interactive terminal interface:
 
 ```bash
-# Install a specific language instruction
-inskit install python-best-practices --repo https://github.com/troylar/instructionkit-templates
+# Download this template repository to your library
+instructionkit download --repo https://github.com/troylar/instructionkit-templates
 
-# Install a bundle (multiple related instructions)
-inskit install python-fullstack --bundle --repo https://github.com/troylar/instructionkit-templates
-
-# Install globally (available in all projects)
-inskit install typescript-best-practices --repo https://github.com/troylar/instructionkit-templates --scope global
+# Launch the interactive browser to select and install instructions
+instructionkit install
 ```
 
-#### From Local Clone
+The interactive TUI allows you to:
+- Browse all available instructions from your library
+- Search and filter by name or description
+- Select multiple instructions using checkboxes
+- Choose installation scope (Global or Project)
+- Select target AI tools (Cursor, Windsurf, Claude Code)
+- Preview installation paths before confirming
+
+**3. Direct Installation (Alternative)**
+
+For quick, one-off installations without adding to your library:
 
 ```bash
-# Clone the repository
+# Install a specific instruction directly
+instructionkit install python-best-practices \
+  --repo https://github.com/troylar/instructionkit-templates
+
+# Install with project scope (current project only)
+instructionkit install python-best-practices \
+  --repo https://github.com/troylar/instructionkit-templates \
+  --scope project
+
+# Install from a local clone
 git clone https://github.com/troylar/instructionkit-templates.git
-cd instructionkit-templates
-
-# List available instructions
-inskit list available --repo .
-
-# Install from local repository
-inskit install python-best-practices --repo . --scope project
+instructionkit install python-best-practices --repo ./instructionkit-templates
 ```
 
 ## Available Instructions
@@ -97,52 +115,71 @@ Bundles group related instructions for easy installation:
 ### Install Python Development Stack
 
 ```bash
-# Install Python best practices
-inskit install python-best-practices --repo https://github.com/troylar/instructionkit-templates
+# Recommended: Using Interactive TUI
+instructionkit download --repo https://github.com/troylar/instructionkit-templates
+instructionkit install  # Select python-fullstack bundle from the TUI
 
-# Or install the full bundle
-inskit install python-fullstack --bundle --repo https://github.com/troylar/instructionkit-templates
+# Alternative: Direct installation
+instructionkit install python-best-practices \
+  --repo https://github.com/troylar/instructionkit-templates
 ```
 
 ### Install Frontend Development Stack
 
 ```bash
-# TypeScript + JavaScript + Testing
-inskit install typescript-fullstack --bundle --repo https://github.com/troylar/instructionkit-templates
+# Recommended: Download repository, then use TUI to select typescript-fullstack
+instructionkit download --repo https://github.com/troylar/instructionkit-templates
+instructionkit install  # Select typescript-fullstack bundle
+
+# Alternative: Direct installation
+instructionkit install typescript-best-practices \
+  --repo https://github.com/troylar/instructionkit-templates
 ```
 
 ### Install DevOps Stack
 
 ```bash
-# Terraform + Git + Security + Documentation
-inskit install devops-infrastructure --bundle --repo https://github.com/troylar/instructionkit-templates
+# Recommended: Use TUI to select devops-infrastructure bundle
+instructionkit download --repo https://github.com/troylar/instructionkit-templates
+instructionkit install  # Select devops-infrastructure
+
+# Alternative: Direct installation
+instructionkit install terraform-best-practices \
+  --repo https://github.com/troylar/instructionkit-templates
 ```
 
-### Verify Installation
+### Manage Your Library
 
 ```bash
-# List installed instructions
-inskit list installed
+# View downloaded repositories
+instructionkit list library
 
-# View installed instruction content
-inskit show python-best-practices
+# Update all repositories to latest versions
+instructionkit update --all
+
+# Remove a repository from your library
+instructionkit delete instructionkit-templates
 ```
 
 ## How It Works
 
-When you install instructions with InstructionKit:
+InstructionKit simplifies the workflow for managing coding instructions:
 
-1. **Instructions are copied** to your AI tool's configuration directory
-2. **AI assistants read them** when you start coding
-3. **Code quality improves** as AI follows the guidelines automatically
-4. **Consistency increases** across your team and projects
+1. **Download repositories** to your local library (`~/.instructionkit/library/`)
+2. **Browse and select** instructions using the interactive TUI
+3. **Install to AI tools** - instructions are copied to your AI tool's configuration directory
+4. **AI assistants read them** when you start coding
+5. **Code quality improves** as AI follows the guidelines automatically
 
 ### Supported AI Tools
 
+InstructionKit automatically detects and can install to:
+
 - **Claude Code** - `.claude/instructions/`
 - **Cursor** - `.cursor/instructions/`
-- **GitHub Copilot** - `.github/copilot-instructions.md`
 - **Windsurf** - `.windsurf/instructions/`
+
+Note: GitHub Copilot uses a different instruction format (`.github/copilot-instructions.md`) and may require manual setup.
 
 ## What Makes These Instructions Great
 
@@ -267,40 +304,46 @@ async def get_user(user_id: str) -> Optional[User]:
 Keep your instructions up-to-date:
 
 ```bash
-# Update to latest version
-inskit update python-best-practices --repo https://github.com/troylar/instructionkit-templates
+# Update all repositories in your library
+instructionkit update --all
 
-# Or reinstall
-inskit uninstall python-best-practices
-inskit install python-best-practices --repo https://github.com/troylar/instructionkit-templates
+# Then reinstall using the TUI
+instructionkit install
 ```
 
 ## Uninstalling
 
-```bash
-# Uninstall a specific instruction
-inskit uninstall python-best-practices
+Instructions can be removed through the InstructionKit TUI or by directly deleting the instruction files from your AI tool's configuration directories:
 
-# Uninstall all instructions from this repo
-inskit list installed | grep instructionkit-templates | xargs inskit uninstall
+- Claude Code: `.claude/instructions/`
+- Cursor: `.cursor/instructions/`
+- Windsurf: `.windsurf/instructions/`
+
+To remove the entire repository from your library:
+
+```bash
+instructionkit delete instructionkit-templates
 ```
 
 ## FAQ
 
+### Q: What is InstructionKit?
+**A:** InstructionKit is a CLI tool that manages coding instructions for AI assistants. It provides an interactive terminal interface to browse, install, and manage instruction templates across different AI tools. Learn more at [https://github.com/troylar/instructionkit](https://github.com/troylar/instructionkit)
+
 ### Q: Do I need to install all instructions?
-**A:** No! Install only what you need. Most developers start with their primary language + testing + security.
+**A:** No! Install only what you need. Most developers start with their primary language + testing + security. The interactive TUI makes it easy to select just the instructions you want.
 
 ### Q: Can I customize instructions for my team?
-**A:** Yes! Fork this repository, modify the instructions, and point InstructionKit to your fork.
+**A:** Yes! Fork this repository, modify the instructions, and add your fork to InstructionKit using `instructionkit download --repo https://github.com/yourorg/your-fork`
 
 ### Q: Will this slow down my AI assistant?
 **A:** No. Instructions are loaded once when you start coding. There's no performance impact.
 
 ### Q: Can I use this with multiple AI tools?
-**A:** Yes! InstructionKit can install to multiple AI tools simultaneously.
+**A:** Yes! InstructionKit can install to multiple AI tools simultaneously. Select your target tools in the interactive TUI.
 
 ### Q: How often are instructions updated?
-**A:** We update instructions as language features and best practices evolve. Watch the repository for updates.
+**A:** We update instructions as language features and best practices evolve. Use `instructionkit update --all` to fetch the latest versions from your library.
 
 ## Support
 
