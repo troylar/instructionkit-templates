@@ -1,0 +1,159 @@
+name: InstructionKit Community Templates
+description: Comprehensive coding instructions for modern development across popular languages and frameworks
+version: 1.0.0
+author: InstructionKit Community
+repository: https://github.com/troylar/instructionkit-templates
+
+instructions:
+  - name: python-best-practices
+    description: Comprehensive Python development guidelines including style, typing, async, and modern patterns
+    file: instructions/python-best-practices.md
+    tags:
+      - python
+      - backend
+      - language
+
+  - name: typescript-best-practices
+    description: Modern TypeScript practices including strict typing, design patterns, and performance
+    file: instructions/typescript-best-practices.md
+    tags:
+      - typescript
+      - frontend
+      - backend
+      - language
+
+  - name: terraform-best-practices
+    description: Infrastructure as Code best practices for Terraform including modules, state, and workflows
+    file: instructions/terraform-best-practices.md
+    tags:
+      - terraform
+      - infrastructure
+      - devops
+      - iac
+
+  - name: javascript-best-practices
+    description: Modern JavaScript development with ES6+, async patterns, and performance optimization
+    file: instructions/javascript-best-practices.md
+    tags:
+      - javascript
+      - frontend
+      - language
+
+  - name: go-best-practices
+    description: Idiomatic Go development including concurrency, error handling, and project structure
+    file: instructions/go-best-practices.md
+    tags:
+      - go
+      - backend
+      - language
+
+  - name: rust-best-practices
+    description: Rust development focusing on ownership, safety, performance, and idiomatic patterns
+    file: instructions/rust-best-practices.md
+    tags:
+      - rust
+      - systems
+      - language
+
+  - name: api-design-principles
+    description: RESTful and GraphQL API design including versioning, authentication, and documentation
+    file: instructions/api-design-principles.md
+    tags:
+      - api
+      - backend
+      - architecture
+
+  - name: testing-practices
+    description: Comprehensive testing strategies including unit, integration, e2e, and TDD practices
+    file: instructions/testing-practices.md
+    tags:
+      - testing
+      - quality
+      - practices
+
+  - name: git-workflow
+    description: Git workflows, commit conventions, branching strategies, and code review practices
+    file: instructions/git-workflow.md
+    tags:
+      - git
+      - workflow
+      - practices
+
+  - name: documentation-practices
+    description: Technical documentation including code comments, README files, and API documentation
+    file: instructions/documentation-practices.md
+    tags:
+      - documentation
+      - practices
+
+  - name: security-best-practices
+    description: Security guidelines for authentication, authorization, secrets management, and common vulnerabilities
+    file: instructions/security-best-practices.md
+    tags:
+      - security
+      - practices
+
+bundles:
+  - name: python-fullstack
+    description: Complete Python backend development setup with API and testing practices
+    instructions:
+      - python-best-practices
+      - api-design-principles
+      - testing-practices
+      - security-best-practices
+    tags:
+      - python
+      - backend
+      - fullstack
+
+  - name: typescript-fullstack
+    description: Modern TypeScript development for frontend and backend applications
+    instructions:
+      - typescript-best-practices
+      - javascript-best-practices
+      - api-design-principles
+      - testing-practices
+    tags:
+      - typescript
+      - fullstack
+
+  - name: devops-infrastructure
+    description: DevOps and infrastructure as code best practices
+    instructions:
+      - terraform-best-practices
+      - git-workflow
+      - security-best-practices
+      - documentation-practices
+    tags:
+      - devops
+      - infrastructure
+
+  - name: backend-fundamentals
+    description: Essential practices for backend development across all languages
+    instructions:
+      - api-design-principles
+      - testing-practices
+      - security-best-practices
+      - documentation-practices
+      - git-workflow
+    tags:
+      - backend
+      - fundamentals
+
+  - name: complete-developer
+    description: Comprehensive instruction set for professional software development
+    instructions:
+      - python-best-practices
+      - typescript-best-practices
+      - javascript-best-practices
+      - go-best-practices
+      - rust-best-practices
+      - terraform-best-practices
+      - api-design-principles
+      - testing-practices
+      - git-workflow
+      - documentation-practices
+      - security-best-practices
+    tags:
+      - complete
+      - professional
