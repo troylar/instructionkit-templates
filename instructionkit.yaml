@@ -1,6 +1,6 @@
 name: InstructionKit Community Templates
 description: Comprehensive coding instructions for modern development across popular languages and frameworks
-version: 1.0.0
+version: 1.1.0
 author: InstructionKit Community
 repository: https://github.com/troylar/instructionkit-templates
 
@@ -23,7 +23,7 @@ instructions:
       - language
 
   - name: terraform-best-practices
-    description: Infrastructure as Code best practices for Terraform including modules, state, and workflows
+    description: Modern Terraform 1.7+ best practices including OIDC auth, native testing, import blocks, cost optimization, and comprehensive security patterns
     file: instructions/terraform-best-practices.md
     tags:
       - terraform
